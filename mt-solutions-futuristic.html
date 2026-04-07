@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT Solutions — Web & Property Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#03050A;--surface:#080C14;--surface2:#0D1220;
+  --blue:#4F8EF7;--cyan:#00D4FF;--purple:#8B5CF6;
+  --white:#F0F4FF;--gray:rgba(240,244,255,0.35);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-display);line-height:1.7;overflow-x:hidden}
+nav{background:rgba(3,5,10,0.95);backdrop-filter:blur(20px);padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(79,142,247,0.12);position:fixed;top:0;left:0;right:0;z-index:100}
+.logo{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:0.05em}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.78rem;color:var(--gray);text-decoration:none;letter-spacing:0.08em;transition:color 0.2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-btn{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;padding:0.55rem 1.4rem;background:linear-gradient(135deg,var(--blue),var(--cyan));color:var(--bg);border:none;cursor:pointer;text-decoration:none;font-family:var(--font-mono);display:inline-block}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 5rem;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(79,142,247,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.04) 1px,transparent 1px);background-size:40px 40px}
+.hero-glow1{position:absolute;top:-10%;right:-5%;width:700px;height:700px;background:radial-gradient(circle,rgba(79,142,247,0.08) 0%,transparent 60%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-20%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.06) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.2);padding:0.35rem 1rem;margin-bottom:2rem;width:fit-content}
+.hero-badge-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-badge-text{font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);letter-spacing:0.15em}
+.hero-title{font-family:var(--font-display);font-size:clamp(3rem,7vw,7.5rem);font-weight:700;line-height:0.95;letter-spacing:-0.03em;margin-bottom:1.5rem}
+.grad{background:linear-gradient(135deg,var(--blue) 0%,var(--cyan) 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.dim{color:rgba(240,244,255,0.15)}
+.hero-desc{font-size:0.95rem;color:rgba(240,244,255,0.45);max-width:500px;line-height:1.85;margin-bottom:3rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-grad{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;padding:0.9rem 2.2rem;background:linear-gradient(135deg,var(--blue),var(--cyan));color:var(--bg);border:none;cursor:pointer;text-decoration:none;font-family:var(--font-mono);display:inline-block}
+.btn-outline{font-size:0.75rem;font-weight:400;letter-spacing:0.1em;padding:0.9rem 2.2rem;background:transparent;color:var(--gray);border:1px solid rgba(79,142,247,0.2);cursor:pointer;text-decoration:none;font-family:var(--font-mono);display:inline-block;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.hero-stats{display:flex;gap:3rem;padding-top:2.5rem;border-top:1px solid rgba(79,142,247,0.1);flex-wrap:wrap}
+.stat-num{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--cyan)}
+.stat-label{font-size:0.65rem;color:var(--gray);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.2rem}
+.ticker{background:rgba(79,142,247,0.06);border-top:1px solid rgba(79,142,247,0.1);border-bottom:1px solid rgba(79,142,247,0.1);padding:0.7rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:tick 25s linear infinite}
+.tick-item{font-family:var(--font-mono);font-size:0.72rem;color:rgba(79,142,247,0.5);letter-spacing:0.15em;padding:0 2rem}
+.tick-sep{color:rgba(0,212,255,0.3)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:6rem 3rem}
+.sec-tag{font-family:var(--font-mono);font-size:0.65rem;color:var(--cyan);letter-spacing:0.2em;margin-bottom:0.8rem}
+.sec-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.05;margin-bottom:1rem;letter-spacing:-0.02em}
+.sec-sub{font-size:0.85rem;color:rgba(240,244,255,0.38);max-width:480px;line-height:1.85;margin-bottom:3rem;font-weight:300}
+.services{background:var(--surface)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(79,142,247,0.08);margin-top:3rem}
+.srv{background:var(--surface);padding:2.2rem;position:relative;overflow:hidden;transition:background 0.3s;cursor:pointer}
+.srv::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity 0.3s}
+.srv:hover{background:var(--surface2)}
+.srv:hover::before{opacity:1}
+.srv-num{font-family:var(--font-mono);font-size:0.62rem;color:rgba(0,212,255,0.3);letter-spacing:0.2em;margin-bottom:1.2rem}
+.srv-icon{font-size:1.6rem;margin-bottom:1rem;display:block}
+.srv-name{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.6rem}
+.srv-desc{font-size:0.78rem;color:rgba(240,244,255,0.35);line-height:1.8;font-weight:300}
+.srv-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem}
+.srv-tag{font-family:var(--font-mono);font-size:0.6rem;padding:0.18rem 0.6rem;background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.2);color:rgba(79,142,247,0.7)}
+.about{background:var(--bg)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-terminal{background:var(--surface);border:1px solid rgba(79,142,247,0.15);overflow:hidden}
+.terminal-bar{background:var(--surface2);padding:0.7rem 1rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid rgba(79,142,247,0.1)}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.terminal-body{padding:2rem;font-family:var(--font-mono);font-size:0.78rem;line-height:2}
+.t-line{display:flex;gap:0.8rem}
+.t-prompt{color:var(--cyan)}
+.t-cmd{color:rgba(240,244,255,0.6)}
+.t-out{color:rgba(240,244,255,0.35);padding-left:1.5rem}
+.t-highlight{color:var(--cyan)}
+.about-founders{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1rem}
+.founder{background:var(--surface2);border:1px solid rgba(79,142,247,0.1);padding:1rem;text-align:center}
+.founder-letter{font-family:var(--font-mono);font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.founder-role{font-size:0.6rem;color:var(--gray);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.3rem}
+.about-text{font-size:0.85rem;color:rgba(240,244,255,0.38);line-height:1.9;margin-bottom:1rem;font-weight:300}
+.feature-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:1.5rem}
+.feature{display:flex;align-items:flex-start;gap:0.8rem}
+.feature-icon{font-family:var(--font-mono);font-size:0.7rem;color:var(--cyan);margin-top:0.15rem}
+.feature-text{font-size:0.8rem;color:rgba(240,244,255,0.4);line-height:1.6;font-weight:300}
+.process{background:var(--surface)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(79,142,247,0.08);margin-top:3rem}
+.proc{background:var(--surface);padding:2rem;position:relative}
+.proc::after{content:'→';position:absolute;right:-0.8rem;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:0.8rem;color:rgba(79,142,247,0.2);z-index:1}
+.proc:last-child::after{display:none}
+.proc-num{font-family:var(--font-mono);font-size:2rem;font-weight:700;color:rgba(79,142,247,0.08);line-height:1;margin-bottom:1rem}
+.proc-title{font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.proc-desc{font-size:0.75rem;color:rgba(240,244,255,0.35);line-height:1.7;font-weight:300}
+.cta-band{background:linear-gradient(135deg,rgba(79,142,247,0.12),rgba(139,92,246,0.12));border-top:1px solid rgba(79,142,247,0.15);border-bottom:1px solid rgba(79,142,247,0.15);padding:5rem 3rem;text-align:center}
+.cta-title{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700;color:var(--white);letter-spacing:-0.02em;margin-bottom:0.8rem}
+.cta-sub{font-size:0.85rem;color:var(--gray);margin-bottom:2.5rem}
+.contact{background:var(--bg)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.c-label{font-family:var(--font-mono);font-size:0.6rem;color:rgba(79,142,247,0.5);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.c-input{width:100%;background:var(--surface);border:1px solid rgba(79,142,247,0.12);color:var(--white);font-family:var(--font-display);font-size:0.88rem;padding:0.75rem 1rem;outline:none;margin-bottom:1.2rem;transition:border-color 0.2s;font-weight:300}
+.c-input:focus{border-color:var(--blue)}
+.c-input::placeholder{color:rgba(240,244,255,0.15)}
+.c-select{width:100%;background:var(--surface);border:1px solid rgba(79,142,247,0.12);color:rgba(240,244,255,0.5);font-family:var(--font-display);font-size:0.88rem;padding:0.75rem 1rem;outline:none;margin-bottom:1.2rem;cursor:pointer}
+.c-select option{background:#080C14}
+.c-textarea{width:100%;background:var(--surface);border:1px solid rgba(79,142,247,0.12);color:var(--white);font-family:var(--font-display);font-size:0.88rem;padding:0.75rem 1rem;outline:none;margin-bottom:1.5rem;resize:none;min-height:100px;font-weight:300}
+.c-textarea:focus{border-color:var(--blue)}
+.c-textarea::placeholder{color:rgba(240,244,255,0.15)}
+.c-success{display:none;padding:0.8rem 1rem;background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.2);color:var(--cyan);font-family:var(--font-mono);font-size:0.75rem;margin-top:0.5rem}
+.contact-info{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.c-info{font-family:var(--font-mono);font-size:0.75rem;color:rgba(240,244,255,0.3);display:flex;gap:0.8rem;align-items:center}
+.c-info-label{color:var(--cyan)}
+footer{background:var(--surface);padding:3rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;border-top:1px solid rgba(79,142,247,0.08)}
+.f-logo{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.6rem}
+.f-logo span{color:var(--cyan)}
+.f-tagline{font-size:0.75rem;color:rgba(240,244,255,0.2);line-height:1.7;max-width:220px;font-weight:300}
+.f-col-title{font-family:var(--font-mono);font-size:0.6rem;color:rgba(79,142,247,0.4);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.f-links a{font-size:0.78rem;color:rgba(240,244,255,0.3);text-decoration:none;transition:color 0.2s;font-weight:300}
+.f-links a:hover{color:var(--cyan)}
+.f-bottom{background:rgba(0,0,0,0.3);padding:1rem 3rem;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.62rem;color:rgba(240,244,255,0.12)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.f1{animation:fadeUp 0.7s ease forwards}
+.f2{animation:fadeUp 0.7s 0.12s ease forwards;opacity:0}
+.f3{animation:fadeUp 0.7s 0.24s ease forwards;opacity:0}
+.f4{animation:fadeUp 0.7s 0.36s ease forwards;opacity:0}
+.f5{animation:fadeUp 0.7s 0.48s ease forwards;opacity:0}
+@media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}.hero{padding:6rem 1.5rem 4rem}.services-grid,.process-grid{grid-template-columns:1fr}.about-layout,.contact-layout{grid-template-columns:1fr}footer{grid-template-columns:1fr;gap:2rem}.f-bottom{padding:1rem 1.5rem;flex-direction:column;gap:0.3rem}.cta-band{padding:3.5rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="logo">MT<span>_</span>Solutions</a>
+  <ul class="nav-links">
+    <li><a href="#srv">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Get Started</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-badge f1"><div class="hero-badge-dot"></div><span class="hero-badge-text">MT Solutions · Web & Property · Athens, GR</span></div>
+  <h1 class="hero-title f2">Digital &amp;<br><span class="grad">Property</span><br><span class="dim">Solutions.</span></h1>
+  <p class="hero-desc f3">We build websites, manage Airbnb properties and deliver complete digital solutions for individuals and businesses.</p>
+  <div class="hero-actions f4">
+    <a href="#srv" class="btn-grad">Explore Services</a>
+    <a href="#about" class="btn-outline">Who We Are</a>
+  </div>
+  <div class="hero-stats f5">
+    <div><div class="stat-num">6+</div><div class="stat-label">Services</div></div>
+    <div><div class="stat-num">24h</div><div class="stat-label">Response Time</div></div>
+    <div><div class="stat-num">Free</div><div class="stat-label">First Call</div></div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item">WEB DESIGN</span><span class="tick-sep"> // </span>
+    <span class="tick-item">AIRBNB MANAGEMENT</span><span class="tick-sep"> // </span>
+    <span class="tick-item">PROPERTY CONCIERGE</span><span class="tick-sep"> // </span>
+    <span class="tick-item">DIGITAL SOLUTIONS</span><span class="tick-sep"> // </span>
+    <span class="tick-item">MT SOLUTIONS</span><span class="tick-sep"> // </span>
+    <span class="tick-item">WEB DESIGN</span><span class="tick-sep"> // </span>
+    <span class="tick-item">AIRBNB MANAGEMENT</span><span class="tick-sep"> // </span>
+    <span class="tick-item">PROPERTY CONCIERGE</span><span class="tick-sep"> // </span>
+    <span class="tick-item">DIGITAL SOLUTIONS</span><span class="tick-sep"> // </span>
+    <span class="tick-item">MT SOLUTIONS</span><span class="tick-sep"> // </span>
+  </div>
+</div>
+
+<section class="services" id="srv">
+  <div class="sec-tag">// what_we_do</div>
+  <h2 class="sec-title">Our <span class="grad">Services</span></h2>
+  <p class="sec-sub">From building your website to managing your property — we handle everything so you don't have to.</p>
+  <div class="services-grid">
+    <div class="srv"><div class="srv-num">01 //</div><div class="srv-icon">🌐</div><div class="srv-name">Web Design & Development</div><div class="srv-desc">Websites that impress and convert. From concept to launch — fast and simple.</div><div class="srv-tags"><span class="srv-tag">Landing Pages</span><span class="srv-tag">WordPress</span><span class="srv-tag">E-shop</span></div></div>
+    <div class="srv"><div class="srv-num">02 //</div><div class="srv-icon">🏠</div><div class="srv-name">Airbnb & Short-Term Rental</div><div class="srv-desc">Full Airbnb listing management. Photography, pricing, guest communication.</div><div class="srv-tags"><span class="srv-tag">Listing Setup</span><span class="srv-tag">Pricing</span><span class="srv-tag">Guest Comms</span></div></div>
+    <div class="srv"><div class="srv-num">03 //</div><div class="srv-icon">🔑</div><div class="srv-name">Property Concierge</div><div class="srv-desc">Check-in/out, cleaning, maintenance and full management for busy owners.</div><div class="srv-tags"><span class="srv-tag">Check-in/out</span><span class="srv-tag">Cleaning</span><span class="srv-tag">Full Mgmt</span></div></div>
+    <div class="srv"><div class="srv-num">04 //</div><div class="srv-icon">📱</div><div class="srv-name">Social Media & Marketing</div><div class="srv-desc">Content creation, social management and strategy to build your online presence.</div><div class="srv-tags"><span class="srv-tag">Instagram</span><span class="srv-tag">Content</span><span class="srv-tag">Strategy</span></div></div>
+    <div class="srv"><div class="srv-num">05 //</div><div class="srv-icon">⚙️</div><div class="srv-name">Digital Platform Setup</div><div class="srv-desc">Setup and management of Airbnb, Booking.com, WordPress, e-shops and more.</div><div class="srv-tags"><span class="srv-tag">Booking.com</span><span class="srv-tag">Airbnb</span><span class="srv-tag">WooCommerce</span></div></div>
+    <div class="srv"><div class="srv-num">06 //</div><div class="srv-icon">💡</div><div class="srv-name">Consulting & Strategy</div><div class="srv-desc">Don't know where to start? We guide you step by step on web, property and digital.</div><div class="srv-tags"><span class="srv-tag">1-on-1</span><span class="srv-tag">Roadmap</span><span class="srv-tag">Growth</span></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-layout">
+    <div>
+      <div class="about-terminal">
+        <div class="terminal-bar">
+          <div class="t-dot" style="background:#FF5F57"></div>
+          <div class="t-dot" style="background:#FEBC2E"></div>
+          <div class="t-dot" style="background:#28C840"></div>
+          <span style="font-family:var(--font-mono);font-size:0.65rem;color:rgba(240,244,255,0.2);margin-left:0.5rem">mt-solutions.sh</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">whoami</span></div>
+          <div class="t-out"><span class="t-highlight">MT Solutions</span> — Web & Property</div>
+          <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">$</span><span class="t-cmd">cat team.txt</span></div>
+          <div class="t-out">Two co-founders. One mission.</div>
+          <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">$</span><span class="t-cmd">cat values.txt</span></div>
+          <div class="t-out">→ Complete solutions</div>
+          <div class="t-out">→ Personal approach</div>
+          <div class="t-out">→ Fast execution</div>
+          <div class="t-out">→ Full transparency</div>
+          <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">$</span><span class="t-cmd">echo "first consultation"</span></div>
+          <div class="t-out"><span class="t-highlight">Always free.</span></div>
+        </div>
+      </div>
+      <div class="about-founders">
+        <div class="founder"><div class="founder-letter">M</div><div class="founder-role">Co-Founder</div></div>
+        <div class="founder"><div class="founder-letter">T</div><div class="founder-role">Co-Founder</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-tag">// about_us</div>
+      <h2 class="sec-title">A small team.<br><span class="grad">Big commitment.</span></h2>
+      <p class="about-text">MT Solutions is a lean, dedicated team with a passion for technology, real estate and digital solutions.</p>
+      <p class="about-text">We're not a large agency. We're two people who believe in a personal relationship with every client.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-icon">→</span><span class="feature-text">Everything under one roof. One partner, for everything.</span></div>
+        <div class="feature"><span class="feature-icon">→</span><span class="feature-text">You always know what you're paying for. No hidden fees.</span></div>
+        <div class="feature"><span class="feature-icon">→</span><span class="feature-text">We don't count hours. We count results.</span></div>
+        <div class="feature"><span class="feature-icon">→</span><span class="feature-text">Fast turnaround. We see it, plan it, execute it.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div style="text-align:center;margin-bottom:1rem">
+    <div class="sec-tag" style="justify-content:center">// how_we_work</div>
+    <h2 class="sec-title">Four steps. <span class="grad">Simple & clear.</span></h2>
+  </div>
+  <div class="process-grid">
+    <div class="proc"><div class="proc-num">01</div><div class="proc-title">Discovery Call</div><div class="proc-desc">We talk, understand what you need and what you want to achieve.</div></div>
+    <div class="proc"><div class="proc-num">02</div><div class="proc-title">Proposal & Plan</div><div class="proc-desc">We present the plan — what we'll do, when, and how much it costs.</div></div>
+    <div class="proc"><div class="proc-num">03</div><div class="proc-title">Execution</div><div class="proc-desc">We handle everything. You relax, we work.</div></div>
+    <div class="proc"><div class="proc-num">04</div><div class="proc-title">Launch & Support</div><div class="proc-desc">We deliver it ready and stay by your side for every question.</div></div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta-title">Ready to <span class="grad">get started?</span></div>
+  <p class="cta-sub">First consultation is always free. Tell us what you need.</p>
+  <a href="#contact" class="btn-grad" style="display:inline-block;margin-top:1rem">Contact Us</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="sec-tag">// contact_us</div>
+      <h2 class="sec-title">Let's talk about<br><span class="grad">your project</span></h2>
+      <p style="font-size:0.85rem;color:rgba(240,244,255,0.35);line-height:1.85;margin-top:1rem;max-width:360px;font-weight:300">Send us a message and we'll get back to you within 24 hours. First consultation is always free.</p>
+      <div class="contact-info">
+        <div class="c-info"><span class="c-info-label">email://</span> hello@mtsolutions.gr</div>
+        <div class="c-info"><span class="c-info-label">location://</span> Athens, Greece</div>
+        <div class="c-info"><span class="c-info-label">response://</span> within 24 hours</div>
+      </div>
+    </div>
+    <div>
+      <form id="form" onsubmit="sub(event)">
+        <label class="c-label">Full Name</label>
+        <input type="text" class="c-input" placeholder="Your name" required>
+        <label class="c-label">Email</label>
+        <input type="email" class="c-input" placeholder="email@example.com" required>
+        <label class="c-label">Service</label>
+        <select class="c-select">
+          <option value="">Select a service</option>
+          <option>Web Design & Development</option>
+          <option>Airbnb Management</option>
+          <option>Property Concierge</option>
+          <option>Social Media & Marketing</option>
+          <option>Consulting & Strategy</option>
+          <option>Something else</option>
+        </select>
+        <label class="c-label">Message</label>
+        <textarea class="c-textarea" placeholder="Tell us about your project..."></textarea>
+        <button type="submit" class="btn-grad" style="width:100%;text-align:center;border:none;padding:1rem;cursor:pointer">Send Message</button>
+        <div class="c-success" id="success">// Message sent. We'll be in touch soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">MT<span>_</span>Solutions</div>
+    <p class="f-tagline">Web, Airbnb & Property Solutions. One team, one commitment.</p>
+  </div>
+  <div>
+    <div class="f-col-title">// services</div>
+    <ul class="f-links">
+      <li><a href="#srv">Web Design</a></li>
+      <li><a href="#srv">Airbnb Management</a></li>
+      <li><a href="#srv">Property Concierge</a></li>
+      <li><a href="#srv">Social Media</a></li>
+      <li><a href="#srv">Consulting</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">// company</div>
+    <ul class="f-links">
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#process">How We Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <span>© 2025 MT Solutions. All rights reserved.</span>
+  <span>Athens, Greece</span>
+</div>
+<script>function sub(e){e.preventDefault();document.getElementById('success').style.display='block';document.getElementById('form').reset();setTimeout(()=>{document.getElementById('success').style.display='none'},5000)}</script>
+</body>
+</html>
